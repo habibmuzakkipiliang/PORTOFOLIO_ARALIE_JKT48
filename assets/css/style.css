@@ -91,7 +91,7 @@
 /* ---------- BASE ---------- */
 * { -webkit-tap-highlight-color: transparent; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -432,22 +432,39 @@ img { max-width: 100%; height: auto; }
 }
 
 /* ---------- RESPONSIVE ---------- */
-@media (max-width: 991px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { order: -1; max-width: 480px; }
+
+/* Navbar collapse — ambang dinaikkan ke 1199px agar menu horizontal tidak meluber
+   (brand + 8 tautan + theme-switch butuh ±1098px, sedangkan area konten maks ±1120px) */
+@media (max-width: 1199.98px) {
   .nav-links {
     position: fixed; inset: 68px 0 auto 0; flex-direction: column; align-items: stretch; gap: .2rem;
     background: var(--surface-solid); border-bottom: 1px solid var(--surface-border);
     padding: 1rem clamp(16px, 4vw, 40px) 1.4rem; box-shadow: var(--shadow-md);
+    max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px);
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     transform: translateY(-140%); transition: transform .4s cubic-bezier(.2,.7,.2,1);
   }
   .nav-links.open { transform: none; }
   .nav-links a { padding: .8rem 1rem; font-size: 1rem; }
   .nav-toggle { display: grid; place-items: center; }
 }
+
+@media (max-width: 991px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
 @media (max-width: 575px) {
   .gallery { grid-template-columns: 1fr; }
   .gallery a:nth-child(1) { grid-row: auto; }
   .hero-float { right: 6px; }
   .hero-stats { gap: 1.1rem; }
+  /* Rapatkan brand agar muat di layar sempit */
+  .brand { font-size: 1rem; gap: .5rem; }
+  .brand small { letter-spacing: .1em; font-size: .56rem; }
+  .theme-switch button { width: 30px; height: 30px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  /* Biodata bertumpuk agar label & nilai tidak berdesakan */
+  .bio-list li { flex-direction: column; gap: .1rem; }
+  .bio-list .v { text-align: left; }
 }
